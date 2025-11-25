@@ -1,0 +1,118 @@
+namespace LH_Pet.Models
+{
+    public class Cliente
+    {
+        public int Id { get; set; }
+        public string Nome { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Telefone { get; set; } = string.Empty;
+    }
+}
+namespace LH_Pet.Models
+{
+    public class Fornecedor
+    {
+        public int Id { get; set; }
+        public string Nome { get; set; } = string.Empty;
+        public string Produto { get; set; } = string.Empty;
+        public string Telefone { get; set; } = string.Empty;
+    }
+}
+using Microsoft.AspNetCore.Mvc;
+using LH_Pet.Models;
+using System.Collections.Generic;
+
+namespace LH_Pet.Controllers
+{
+    public class HomeController : Controller
+    {
+        public IActionResult Index()
+        {
+            // Lista de Clientes
+            var clientes = new List<Cliente>
+            {
+                new Cliente { Id = 1, Nome = "Ana Souza", Email = "ana@exemplo.com", Telefone = "31 99999-1111" },
+                new Cliente { Id = 2, Nome = "Carlos Silva", Email = "carlos@exemplo.com", Telefone = "31 98888-2222" }
+            };
+
+            // Lista de Fornecedores
+            var fornecedores = new List<Fornecedor>
+            {
+                new Fornecedor { Id = 1, Nome = "PetSupplies Ltda", Produto = "Ração Premium", Telefone = "31 97777-3333" },
+                new Fornecedor { Id = 2, Nome = "VetPharma", Produto = "Medicamentos", Telefone = "31 96666-4444" }
+            };
+
+            // Passa listas para a View via ViewData
+            ViewData["Clientes"] = clientes;
+            ViewData["Fornecedores"] = fornecedores;
+
+            return View();
+        }
+    }
+}@{
+    var clientes = ViewData["Clientes"] as List<LH_Pet.Models.Cliente>;
+    var fornecedores = ViewData["Fornecedores"] as List<LH_Pet.Models.Fornecedor>;
+}
+
+<h2>Lista de Clientes</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th><th>Nome</th><th>Email</th><th>Telefone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in clientes)
+        {
+            <tr>
+                <td>@c.Id</td><td>@c.Nome</td><td>@c.Email</td><td>@c.Telefone</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Lista de Fornecedores</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th><th>Nome</th><th>Produto</th><th>Telefone</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var f in fornecedores)
+        {
+            <tr>
+                <td>@f.Id</td><td>@f.Nome</td><td>@f.Produto</td><td>@f.Telefone</td>
+            </tr>
+        }
+    </tbody>
+</table># LH-Pet – Projeto Web .NET MVC
+
+Este projeto foi solicitado pela clínica veterinária LH-Pet e desenvolvido em **.NET MVC**.  
+Objetivo: criar uma aplicação web inicial sem banco de dados, com os primeiros **models Cliente e Fornecedor**, exibidos na tela inicial.
+
+## Estrutura
+- **Model**: Cliente e Fornecedor
+- **Controller**: HomeController populando listas
+- **View**: Index.cshtml exibindo dados em tabelas
+
+## Como rodar
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/seu-usuario/LH_Pet-MVC.git
+   cd LH_Pet-MVC
+dotnet run
+
+---
+
+## 📌 Publicar no GitHub
+
+No terminal dentro da pasta do projeto:
+
+```bash
+git init
+git add .
+git commit -m "Projeto inicial LH-Pet MVC com models Cliente e Fornecedor"
+git branch -M main
+git remote add origin https://github.com/seu-usuario/LH_Pet-MVC.git
+git push -u origin main
